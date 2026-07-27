@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#3fb950">
+  <meta name="description" content="Classic snake game with bonus food, difficulty levels, and offline PWA support.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Snake Game</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🐍</span>
+        <h1>Snake</h1>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="soundBtn" aria-label="Toggle sound" title="Toggle sound">🔊</button>
+        <button class="icon-btn hidden" id="installBtn" aria-label="Install app" title="Install app">📲</button>
+        <div class="stats">
+          <div class="stat-card">
+            <span class="stat-label">Score</span>
+            <span class="stat-value" id="score">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Best</span>
+            <span class="stat-value" id="highScore">0</span>
+          </div>
+          <div class="stat-card stat-speed">
+            <span class="stat-label">Speed</span>
+            <span class="stat-value" id="speedLevel">1</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-area">
+      <div class="canvas-wrapper">
+        <canvas id="gameCanvas" width="400" height="400"></canvas>
+        <div class="bonus-timer hidden" id="bonusTimer">
+          <span class="bonus-label">★ Bonus</span>
+          <div class="bonus-bar"><div class="bonus-bar-fill" id="bonusBarFill"></div></div>
+        </div>
+        <div class="overlay" id="overlay">
+          <div class="overlay-content">
+            <h2 id="overlayTitle">Snake Game</h2>
+            <p id="overlayMessage">Choose a difficulty and start playing.</p>
+            <div class="difficulty-picker" id="difficultyPicker">
+              <button class="diff-btn active" data-diff="easy">Easy</button>
+              <button class="diff-btn" data-diff="medium">Medium</button>
+              <button class="diff-btn" data-diff="hard">Hard</button>
+              <button class="diff-btn" data-diff="extreme">Extreme</button>
+            </div>
+            <button class="btn btn-primary" id="startBtn">Start Game</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="controls-panel">
+        <div class="panel-section">
+          <h3>Difficulty</h3>
+          <div class="difficulty-picker diff-picker-inline" id="difficultyPickerInline">
+            <button class="diff-btn active" data-diff="easy">Easy</button>
+            <button class="diff-btn" data-diff="medium">Med</button>
+            <button class="diff-btn" data-diff="hard">Hard</button>
+            <button class="diff-btn" data-diff="extreme">Ext</button>
+          </div>
+          <p class="diff-desc" id="diffDesc">Relaxed pace, great for beginners.</p>
+        </div>
+
+        <div class="panel-section">
+          <h3>Controls</h3>
+          <ul class="control-list">
+            <li><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></li>
+            <li><kbd>Space</kbd> Pause / Resume</li>
+          </ul>
+        </div>
+
+        <div class="panel-section">
+          <h3>Actions</h3>
+          <div class="button-group">
+            <button class="btn btn-secondary" id="pauseBtn" disabled>Pause</button>
+            <button class="btn btn-secondary" id="restartBtn" disabled>Restart</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3>Score History</h3>
+          <ol class="score-history" id="scoreHistory">
+            <li class="score-empty">No games yet — play to set records!</li>
+          </ol>
+        </div>
+
+        <div class="panel-section mobile-controls">
+          <h3>Touch Controls</h3>
+          <div class="dpad">
+            <button class="dpad-btn" data-dir="up" aria-label="Up">▲</button>
+            <div class="dpad-row">
+              <button class="dpad-btn" data-dir="left" aria-label="Left">◀</button>
+              <button class="dpad-btn" data-dir="down" aria-label="Down">▼</button>
+              <button class="dpad-btn" data-dir="right" aria-label="Right">▶</button>
+            </div>
+          </div>
+          <p class="mobile-hint">Or swipe on the game board</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p>Eat food to grow · Grab ★ bonus food for +30 pts · Speed rises over time</p>
+      <p class="local-hint" id="localHint">Local play: double-click <strong>Play Snake.bat</strong> or <strong>index.html</strong></p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
