@@ -2,7 +2,7 @@
   'use strict';
 
   const GRID_SIZE = 20;
-  const CELL_SIZE = 20;
+  let CELL_SIZE = 20;
   const HISTORY_KEY = 'snakeScoreHistory';
   const SOUND_KEY = 'snakeSoundEnabled';
   const MAX_HISTORY = 10;
@@ -69,6 +69,45 @@
   const bonusTimerEl = document.getElementById('bonusTimer');
   const bonusBarFillEl = document.getElementById('bonusBarFill');
   const diffPickers = document.querySelectorAll('.difficulty-picker');
+
+  const canvasWrapper = document.querySelector('.canvas-wrapper');
+
+  // Responsive canvas sizing: compute CELL_SIZE based on available wrapper size
+  function resizeCanvas() {
+    // Determine a good square size: prefer wrapper width but limit by viewport height
+    const wrapperWidth = Math.max(48, Math.floor(canvasWrapper.clientWidth || window.innerWidth));
+    const headerEl = document.querySelector('.header');
+    const footerEl = document.querySelector('.footer');
+    const headerHeight = headerEl ? headerEl.offsetHeight : 0;
+    const footerHeight = footerEl ? footerEl.offsetHeight : 0;
+    const availHeight = Math.max(120, window.innerHeight - headerHeight - footerHeight - 160);
+    const targetPx = Math.max(120, Math.min(wrapperWidth, availHeight));
+
+    // Compute cell size so the board is GRID_SIZE x GRID_SIZE and fits targetPx
+    let cell = Math.floor(targetPx / GRID_SIZE);
+    if (cell < 6) cell = 6; // minimum usable cell size
+    CELL_SIZE = cell;
+
+    const size = CELL_SIZE * GRID_SIZE;
+    const dpr = Math.max(1, window.devicePixelRatio || 1);
+
+    // Set CSS size (logical pixels) and actual canvas bitmap size for crisp rendering
+    canvas.style.width = size + 'px';
+    canvas.style.height = size + 'px';
+    canvas.width = Math.floor(size * dpr);
+    canvas.height = Math.floor(size * dpr);
+
+    // Reset transform and scale to device pixel ratio so drawing uses logical pixels
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Re-render to apply new sizing
+    render();
+  }
+
+  window.addEventListener('resize', () => {
+    resizeCanvas();
+  }, { passive: true });
+  window.addEventListener('orientationchange', () => resizeCanvas());
 
   let snake = [];
   let direction = { x: 1, y: 0 };
@@ -703,6 +742,8 @@
   updateSoundBtn();
   renderHistory();
   setDifficulty('medium');
+  // ensure canvas is sized for current viewport before first render
+  resizeCanvas();
   initGame();
   render();
 })();

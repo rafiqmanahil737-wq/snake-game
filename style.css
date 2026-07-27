@@ -167,11 +167,24 @@ body {
   box-shadow: var(--shadow);
 }
 
+/* center the canvas and allow it to scale inside the wrapper */
+.canvas-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 #gameCanvas {
   display: block;
   border-radius: calc(var(--radius) - 4px);
   background: var(--bg-primary);
   touch-action: none;
+}
+
+/* Allow the canvas to scale down on small viewports while script manages pixel size */
+#gameCanvas {
+  max-width: 100%;
+  height: auto;
 }
 
 .bonus-timer {
